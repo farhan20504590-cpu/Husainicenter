@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Husaini Centre — Luxury Store</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    body {
+      background: #f5f2ea;
+      color: #1f2937;
+      padding-bottom: 90px;
+      background-image: radial-gradient(rgba(6, 78, 59, 0.05) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    /* Top Announcement Bar */
+    .announcement-bar {
+      background: linear-gradient(90deg, #022c22, #064e3b, #022c22);
+      color: #fde68a;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 7px 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    header {
+      background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+      color: #fef3c7;
+      padding: 13px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 6px;
+      border-bottom: 2px solid #d4af37;
+      box-shadow: 0 6px 20px rgba(2, 44, 34, 0.3);
+    }
+    header h1 {
+      font-size: 17px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      letter-spacing: 0.6px;
+      color: #fde68a;
+      font-weight: 800;
+      text-shadow: 0 1px 6px rgba(212, 175, 55, 0.3);
+      white-space: nowrap;
+    }
+    .header-btns { display: flex; gap: 5px; align-items: center; }
+    .btn-top {
+      border: none;
+      padding: 7px 11px;
+      border-radius: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12px;
+      touch-action: manipulation;
+      transition: transform 0.15s ease;
+    }
+    .btn-top:active { transform: scale(0.95); }
+    .cart-btn {
+      background: linear-gradient(135deg, #f3d778, #d4af37);
+      color: #022c22;
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.35);
+    }
+    .admin-btn { background: #065f46; color: #fef3c7; border: 1px solid #d4af37; }
+    .icon-btn-top {
+      background: rgba(253, 230, 138, 0.14);
+      color: #fde68a;
+      border: 1px solid rgba(212, 175, 55, 0.75);
+      padding: 7px 9px;
+    }
+
+    .bismillah-bar {
+      text-align: center;
+      background: #065f46;
+      color: #fde68a;
+      font-size: 14px;
+      padding: 6px 10px;
+      letter-spacing: 0.8px;
+      box-shadow: inset 0 -1px 0 rgba(212, 175, 55, 0.35);
+    }
+
+    /* Premium Hero Banner */
+    .hero {
+      background-image:
+        linear-gradient(145deg, rgba(2, 44, 34, 0.82) 0%, rgba(6, 78, 59, 0.72) 60%, rgba(2, 44, 34, 0.90) 100%),
+        url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1000&q=80');
+      background-size: cover;
+      background-position: center;
+      color: #fffdf7;
+      border-radius: 18px;
+      padding: 44px 20px;
+      margin-bottom: 16px;
+      text-align: center;
+      border: 1.5px solid #d4af37;
+      box-shadow: 0 14px 30px rgba(2, 44, 34, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #022c22;
+      background: linear-gradient(135deg, #fef3c7, #d4af37);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .hero h2 {
+      font-size: 25px;
+      color: #fde68a;
+      margin-bottom: 8px;
+      letter-spacing: 0.6px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.55);
+    }
+    .hero p {
+      font-size: 13px;
+      color: #f3f4f6;
+      margin-bottom: 18px;
+      line-height: 1.55;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+    .hero-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #f3d778, #d4af37);
+      color: #022c22;
+      border: none;
+      padding: 11px 26px;
+      border-radius: 26px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Showcase Strip */
+    .showcase-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .showcase-card {
+      position: relative;
+      height: 108px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid #d4af37;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      padding: 10px 12px;
+      color: #fde68a;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.85);
+      box-shadow: 0 6px 14px rgba(2, 44, 34, 0.16);
+    }
+    .showcase-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(2, 44, 34, 0.88), rgba(2, 44, 34, 0.12));
+    }
+    .showcase-card span { position: relative; z-index: 1; }
+
+    /* Trust Strip */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .trust-item {
+      background: #fffdf9;
+      border: 1px solid #e5d8b8;
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #064e3b;
+      box-shadow: 0 3px 10px rgba(6, 78, 59, 0.06);
+    }
+    .trust-item span { display: block; font-size: 17px; margin-bottom: 3px; }
+
+    .container { max-width: 920px; margin: auto; padding: 14px; }
+
+    /* Section Title */
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #022c22;
+      margin: 6px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: 0.3px;
+    }
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, #d4af37, transparent);
+    }
+
+    /* Controls */
+    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c9b98b;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #064e3b;
+      box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.12);
+    }
+    .categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 3px; }
+    .cat-btn {
+      padding: 7px 16px;
+      border: 1px solid #d4af37;
+      background: #fffdf7;
+      color: #064e3b;
+      border-radius: 22px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .cat-btn.active {
+      background: linear-gradient(135deg, #064e3b, #022c22);
+      color: #fde68a;
+      border-color: #022c22;
+      box-shadow: 0 4px 10px rgba(6, 78, 59, 0.25);
+    }
+
+    /* Luxury Products Grid */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: #fffdf9;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e5d8b8;
+      box-shadow: 0 6px 16px rgba(6, 78, 59, 0.09);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(6, 78, 59, 0.15);
+    }
+    .card-img-wrap {
+      position: relative;
+      background: #ede9dc;
+      border-bottom: 2px solid #d4af37;
+      cursor: pointer;
+    }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(2, 44, 34, 0.9);
+      color: #fde68a;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.7);
+    }
+    .photo-count-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+    .card-body { padding: 12px; }
+    .card-title { font-size: 14px; font-weight: 800; margin-bottom: 3px; color: #022c22; cursor: pointer; }
+    .card-cat { font-size: 11px; color: #6b7280; margin-bottom: 6px; }
+    .card-price { font-size: 17px; font-weight: 800; color: #065f46; margin-bottom: 10px; }
+    .primary-btn {
+      width: 100%;
+      padding: 9px;
+      background: linear-gradient(135deg, #064e3b, #022c22);
+      color: #fde68a;
+      border: 1px solid #d4af37;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .primary-btn:active { transform: scale(0.97); }
+    .edit-btn {
+      background: #d4af37;
+      color: #022c22;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+      margin-right: 4px;
+    }
+    .danger-btn {
+      background: #b91c1c;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .cancel-order-cust-btn {
+      width: 100%;
+      margin-top: 8px;
+      background: #fff;
+      color: #b91c1c;
+      border: 1.5px solid #b91c1c;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .cancel-order-cust-btn:hover { background: #b91c1c; color: #fff; }
+    .shipped-lock-note {
+      margin-top: 8px;
+      padding: 6px 9px;
+      background: #eff6ff;
+      border-left: 3px solid #2563eb;
+      color: #1e40af;
+      font-size: 11px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .cancel-btn {
+      width: 100%;
+      padding: 8px;
+      background: #6b7280;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+      display: none;
+    }
+    .success-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #064e3b, #022c22);
+      color: #fde68a;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.22);
+    }
+
+    /* Floating Social & Call Toggle (Bottom Right) */
+    .social-fab-wrap {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .social-fab-menu {
+      display: none;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .social-fab-wrap.open .social-fab-menu {
+      display: flex;
+      animation: fabFadeUp 0.22s ease;
+    }
+    @keyframes fabFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .social-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .social-label {
+      background: #022c22;
+      color: #fde68a;
+      border: 1px solid #d4af37;
+      padding: 5px 10px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+    }
+    .social-icon-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+      border: 2px solid #fde68a;
+    }
+    .fab-call { background: linear-gradient(135deg, #16a34a, #15803d); }
+    .fab-ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+    .fab-fb { background: linear-gradient(135deg, #1877f2, #0d47a1); }
+
+    .social-fab-main {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid #d4af37;
+      background: linear-gradient(135deg, #064e3b, #022c22);
+      color: #fde68a;
+      font-size: 23px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(2, 44, 34, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+    .social-fab-wrap.open .social-fab-main {
+      transform: rotate(90deg);
+    }
+
+    /* Flipkart-Style Animated Order Tracking Stepper */
+    .track-stepper {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      margin: 14px 4px 10px;
+    }
+    .track-stepper::before {
+      content: "";
+      position: absolute;
+      top: 13px;
+      left: 12%;
+      right: 12%;
+      height: 4px;
+      background: #e5e7eb;
+      border-radius: 4px;
+      z-index: 1;
+    }
+    .track-progress-bar {
+      position: absolute;
+      top: 13px;
+      left: 12%;
+      height: 4px;
+      background: linear-gradient(90deg, #059669, #d4af37);
+      border-radius: 4px;
+      z-index: 2;
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .track-step { position: relative; z-index: 3; text-align: center; flex: 1; }
+    .track-dot {
+      width: 28px;
+      height: 28px;
+      margin: 0 auto 5px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #d1d5db;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #9ca3af;
+      font-weight: 800;
+    }
+    .track-step.done .track-dot { background: #064e3b; border-color: #d4af37; color: #fde68a; }
+    .track-step.current .track-dot {
+      background: #064e3b;
+      border-color: #d4af37;
+      color: #fde68a;
+      animation: pulseRing 1.5s infinite;
+    }
+    .track-label { font-size: 10px; font-weight: 700; color: #6b7280; line-height: 1.2; }
+    .track-step.done .track-label, .track-step.current .track-label { color: #064e3b; }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(212, 175, 55, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+
+    /* Product Detail Page */
+    #productDetailModal .modal { max-width: 500px; padding: 14px; }
+    .detail-main-img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1.5px solid #d4af37;
+      background: #ede9dc;
+    }
+    .detail-thumbs { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; padding-bottom: 4px; }
+    .detail-thumb {
+      width: 62px;
+      height: 62px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .detail-thumb.active { border-color: #064e3b; box-shadow: 0 0 0 2px #d4af37; }
+    .detail-title { font-size: 20px; font-weight: 800; color: #022c22; margin-top: 12px; }
+    .detail-cat { font-size: 12px; color: #6b7280; margin: 4px 0 8px; }
+    .detail-price { font-size: 22px; font-weight: 800; color: #065f46; margin-bottom: 12px; }
+
+    /* Multi-image preview grid in Admin */
+    .multi-preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .preview-item {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #d4af37;
+      height: 85px;
+    }
+    .preview-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .remove-img-btn {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      background: rgba(185, 28, 28, 0.9);
+      color: #fff;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Footer Quick Links */
+    .quick-footer { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .brand-footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 11px;
+      color: #6b7280;
+      padding-top: 12px;
+      border-top: 1px solid #e5d8b8;
+    }
+
+    /* Bulk Status & Dynamic Product Filter Buttons */
+    .bulk-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .bulk-btn { border: none; padding: 8px 4px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .bulk-pending { background: #fef08a; color: #854d0e; border: 1px solid #eab308; }
+    .bulk-confirm { background: #bbf7d0; color: #166534; border: 1px solid #22c55e; }
+    .bulk-shipped { background: #e0e7ff; color: #3730a3; border: 1px solid #6366f1; }
+    .bulk-deliver { background: #bfdbfe; color: #1e40af; border: 1px solid #3b82f6; }
+
+    .order-stats-grid { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .stat-btn {
+      min-width: 86px;
+      flex: 1 0 auto;
+      background: #fffdf7;
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+      cursor: pointer;
+      color: #064e3b;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .stat-btn span { display: block; font-size: 16px; margin-top: 2px; color: #022c22; }
+    .stat-btn.active { background: #064e3b; color: #fde68a; }
+    .stat-btn.active span { color: #fde68a; }
+
+    /* Admin Panel */
+    #adminPanel { display: none; }
+    .admin-box {
+      background: #fffdf9;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid #e5d8b8;
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.06);
+      margin-bottom: 16px;
+    }
+    .admin-box h2 { font-size: 16px; margin-bottom: 10px; color: #064e3b; }
+    .form-grid { display: flex; flex-direction: column; gap: 9px; }
+    .field-label { font-size: 12px; color: #064e3b; font-weight: bold; margin-bottom: -4px; }
+    .upload-label {
+      display: block;
+      padding: 11px;
+      border: 2px dashed #064e3b;
+      background: #ecfdf5;
+      color: #064e3b;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .admin-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee6d0;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .admin-thumb {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #d4af37;
+      margin-right: 8px;
+    }
+    .admin-item-left { display: flex; align-items: center; }
+    .admin-actions { display: flex; align-items: center; flex-shrink: 0; }
+    .order-card {
+      border: 1px solid #e5d8b8;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #fffdf9;
+      box-shadow: 0 3px 10px rgba(6, 78, 59, 0.05);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .cancel-reason-box {
+      margin-top: 8px;
+      padding: 7px 9px;
+      background: #fee2e2;
+      border-left: 3px solid #b91c1c;
+      color: #7f1d1d;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #fef08a;
+      color: #854d0e;
+    }
+    .status-Confirmed { background: #bbf7d0; color: #166534; }
+    .status-Shipped { background: #e0e7ff; color: #3730a3; }
+    .status-Delivered { background: #bfdbfe; color: #1e40af; }
+    .status-Cancelled { background: #fecaca; color: #991b1b; }
+
+    /* Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 44, 34, 0.74);
+      backdrop-filter: blur(2px);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+    }
+    .modal {
+      background: #fffdf9;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 16px;
+      padding: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 2px solid #d4af37;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.3);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; color: #064e3b; }
+    .close-btn { background: none; border: none; font-size: 20px; cursor: pointer; color: #064e3b; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee6d0;
+      font-size: 14px;
+    }
+    .qty-controls button {
+      padding: 2px 8px;
+      margin: 0 3px;
+      border: 1px solid #064e3b;
+      background: #ecfdf5;
+      color: #064e3b;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .total { font-size: 16px; font-weight: bold; margin: 12px 0; text-align: right; color: #064e3b; }
+    .upi-box {
+      display: block;
+      background: #ecfdf5;
+      border: 1px solid #064e3b;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 13px;
+    }
+    .upi-link {
+      display: inline-block;
+      background: #064e3b;
+      color: #fde68a;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin: 6px 0;
+      font-weight: bold;
+    }
+    .tab-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      flex: 1;
+      padding: 9px;
+      border: 1px solid #d4af37;
+      background: #fffdf9;
+      color: #064e3b;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #064e3b; color: #fde68a; border-color: #064e3b; }
+
+    /* Language Selector Popup */
+    .lang-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .lang-option-btn {
+      padding: 10px 6px;
+      border: 1px solid #d4af37;
+      background: #fffdf9;
+      color: #064e3b;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .lang-option-btn:hover, .lang-option-btn.active { background: #064e3b; color: #fde68a; }
+  </style>
+</head>
+<body>
+
+  <div class="announcement-bar">✨ 100% Authentic Collection • Online UPI Payment Only • Fast Delivery</div>
+
+  <header>
+    <h1 onclick="secretAdminTap()">🌙 Husaini Centre</h1>
+    <div class="header-btns">
+      <button class="btn-top icon-btn-top" onclick="openLangModal()" title="Language">🌐 <span id="currentLangCode">EN</span></button>
+      <button class="btn-top cart-btn" id="cartBtn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+      <button class="btn-top admin-btn" id="switchBtn" onclick="toggleAdminMode()" style="display:none;">🛍️ Store</button>
+    </div>
+  </header>
+  <div class="bismillah-bar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+
+  <!-- CUSTOMER PANEL -->
+  <div class="container" id="customerPanel">
+    <div class="hero">
+      <div class="hero-badge">Royal Collection</div>
+      <h2>Timeless Rings & Perfumes</h2>
+      <p>Discover luxury rings, attars & perfumes crafted for elegance and grace — delivered straight to your doorstep.</p>
+      <button class="hero-btn" onclick="document.getElementById('collectionStart').scrollIntoView({behavior:'smooth'})">Explore Collection ↓</button>
+    </div>
+
+    <div class="showcase-strip">
+      <div class="showcase-card" style="background-image:url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80');">
+        <span>💍 Royal Rings</span>
+      </div>
+      <div class="showcase-card" style="background-image:url('https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80');">
+        <span>🧴 Luxury Perfumes</span>
+      </div>
+    </div>
+
+    <div class="trust-strip">
+      <div class="trust-item"><span>✅</span>100% Authentic</div>
+      <div class="trust-item"><span>💳</span>UPI Secure Pay</div>
+      <div class="trust-item"><span>📦</span>Easy Tracking</div>
+    </div>
+
+    <div class="section-title" id="collectionStart">Our Collection</div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search products..." onkeyup="renderProducts()" />
+      <div class="categories" id="categoryTabs"></div>
+    </div>
+    <div class="products" id="productList"></div>
+
+    <div class="quick-footer">
+      <button class="primary-btn" onclick="openTrackModal()">🔍 Track Order</button>
+      <button class="primary-btn" onclick="openAccountModal()">👤 My Account</button>
+    </div>
+
+    <div class="brand-footer">
+      © 2026 Husaini Centre • Bhat Bazar, Dongri, Mumbai
+    </div>
+  </div>
+
+  <!-- FLOATING CONTACT & SOCIAL TOGGLE (Call, Instagram, Facebook) -->
+  <div class="social-fab-wrap" id="socialFab">
+    <div class="social-fab-menu">
+      <a class="social-item" href="tel:+918108869307">
+        <span class="social-label">Call Us</span>
+        <span class="social-icon-btn fab-call">📞</span>
+      </a>
+      <a class="social-item" href="https://www.instagram.com/husaini_center_/" target="_blank" rel="noopener">
+        <span class="social-label">Instagram</span>
+        <span class="social-icon-btn fab-ig">📸</span>
+      </a>
+      <a class="social-item" href="https://www.facebook.com/hussaini_center_" target="_blank" rel="noopener">
+        <span class="social-label">Facebook</span>
+        <span class="social-icon-btn fab-fb">📘</span>
+      </a>
+    </div>
+    <button class="social-fab-main" onclick="toggleSocialFab()" aria-label="Contact Options">💬</button>
+  </div>
+
+  <!-- PRODUCT DETAIL PAGE MODAL -->
+  <div class="modal-bg" id="productDetailModal" onclick="if(event.target.id==='productDetailModal') closeProductDetail()">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 style="font-size:16px;">Product Details</h2>
+        <button class="close-btn" onclick="closeProductDetail()">✖</button>
+      </div>
+      <img id="detailMainImg" class="detail-main-img" src="" alt="Product" />
+      <div id="detailThumbs" class="detail-thumbs"></div>
+      <div id="detailTitle" class="detail-title"></div>
+      <div id="detailCat" class="detail-cat"></div>
+      <div id="detailPrice" class="detail-price"></div>
+      <button class="success-btn" id="detailAddBtn">+ Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL (Secret: 5 taps on store title within 2 seconds) -->
+  <div class="container" id="adminPanel">
+    <div class="tab-row">
+      <button class="tab-btn active" onclick="switchAdminTab('products', this)">📦 Manage Products</button>
+      <button class="tab-btn" onclick="switchAdminTab('orders', this)">🧾 Orders & Settings</button>
+    </div>
+
+    <div id="adminProductsTab">
+      <div class="admin-box">
+        <h2 id="prodFormTitle">+ Add New Product</h2>
+        <div class="form-grid">
+          <input type="text" id="newProdName" placeholder="Product Name (e.g. Royal Ring)" />
+          <input type="text" id="newProdCat" placeholder="Category (e.g. Ring / Perfume)" />
+          <input type="number" id="newProdPrice" placeholder="Price (in ₹, numbers only)" />
+
+          <label class="upload-label" for="newProdImgFile">
+            📷 Upload 1 or More Photos from Gallery
+          </label>
+          <input type="file" id="newProdImgFile" accept="image/*" multiple style="display:none;" onchange="previewMultipleImages(event)" />
+          <div id="multiImgPreview" class="multi-preview-grid"></div>
+
+          <button class="primary-btn" id="prodSubmitBtn" onclick="addProduct()">Add Product</button>
+          <button class="cancel-btn" id="prodCancelBtn" onclick="cancelEdit()">Cancel Edit</button>
+        </div>
+      </div>
+
+      <div class="admin-box">
+        <h2>Current Products (<span id="adminProdCount">0</span>)</h2>
+        <div id="adminProductList"></div>
+      </div>
+    </div>
+
+    <div id="adminOrdersTab" style="display:none;">
+      <div class="admin-box">
+        <h2>⚙️ Store Settings (WhatsApp, UPI & Telegram Bot)</h2>
+        <div class="form-grid">
+          <label class="field-label">WhatsApp Number (with country code 91):</label>
+          <input type="text" id="setWhatsapp" placeholder="e.g. 918108869307" />
+
+          <label class="field-label">UPI ID:</label>
+          <input type="text" id="setUpi" placeholder="e.g. farhan@upi" />
+
+          <label class="field-label">Telegram Bot Token:</label>
+          <input type="text" id="setBotToken" placeholder="Enter Bot Token" />
+
+          <label class="field-label">Telegram Bot Link (Optional):</label>
+          <input type="text" id="setBotLink" placeholder="e.g. https://t.me/your_bot" />
+
+          <label class="field-label">Telegram Login PIN:</label>
+          <input type="text" id="setBotPin" placeholder="e.g. 7210" />
+
+          <button class="primary-btn" onclick="saveStoreSettings()">Save Settings</button>
+        </div>
+      </div>
+
+      <div class="admin-box">
+        <h2>🔐 Change Admin PIN</h2>
+        <div class="form-grid">
+          <input type="password" id="oldPinInput" placeholder="Enter Current PIN" />
+          <input type="password" id="newPinInput" placeholder="Enter New PIN" />
+          <button class="primary-btn" onclick="changeAdminPin()">Update PIN</button>
+        </div>
+      </div>
+
+      <div class="admin-box">
+        <h2>All Orders (<span id="adminOrderCount">0</span>)</h2>
+        <div class="order-stats-grid" id="dynamicOrderStats"></div>
+        <div class="bulk-actions">
+          <button class="bulk-btn bulk-pending" onclick="updateAllOrdersStatus('Pending')">Pending All</button>
+          <button class="bulk-btn bulk-confirm" onclick="updateAllOrdersStatus('Confirmed')">Confirm All</button>
+          <button class="bulk-btn bulk-shipped" onclick="updateAllOrdersStatus('Shipped')">Ship All</button>
+          <button class="bulk-btn bulk-deliver" onclick="updateAllOrdersStatus('Delivered')">Deliver All</button>
+        </div>
+        <div id="adminOrderList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PIN MODAL -->
+  <div class="modal-bg" id="adminPinModal" style="z-index:350;">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>🔐 Admin Login</h2>
+        <button class="close-btn" onclick="closeAdminPinModal()">✖</button>
+      </div>
+      <div class="form-grid">
+        <input type="password" id="adminPinInputField" placeholder="Enter Admin PIN (Default: 1234)" inputmode="numeric" />
+        <p id="adminPinError" style="color:#b91c1c; font-size:12px; display:none;">Incorrect PIN! Please try again.</p>
+        <button class="primary-btn" onclick="verifyAdminPin()">Open Admin Panel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART & CHECKOUT MODAL -->
+  <div class="modal-bg" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Your Cart & Checkout</h2>
+        <button class="close-btn" onclick="closeCart()">✖</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="total">Total Amount: ₹<span id="cartTotal">0</span></div>
+
+      <div class="form-grid">
+        <input type="text" id="custName" placeholder="Full Name" />
+        <input type="tel" id="custPhone" placeholder="Mobile Number" />
+        <textarea id="custAddress" rows="2" placeholder="Full Delivery Address (City, Pincode)"></textarea>
+
+        <div class="upi-box" id="upiBox">
+          <p style="margin-bottom:4px;"><strong>💳 Online Payment (UPI Only)</strong></p>
+          <p>UPI ID: <strong id="myUpiId"></strong></p>
+          <a id="upiPayLink" class="upi-link" href="#">📱 Pay Now with UPI App</a>
+          <input type="text" id="utrNo" placeholder="Enter 12-digit UTR / Ref No. after payment" />
+        </div>
+
+        <button class="success-btn" onclick="placeOrder()">✅ Confirm Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER TRACK MODAL -->
+  <div class="modal-bg" id="trackModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>🔍 Track Your Order</h2>
+        <button class="close-btn" onclick="closeTrackModal()">✖</button>
+      </div>
+      <div class="form-grid">
+        <input type="text" id="trackOrderId" placeholder="Enter Order ID (e.g. ORD12345)" />
+        <button class="primary-btn" onclick="trackOrder()">Track Order</button>
+      </div>
+      <div id="trackResult" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- CUSTOMER ACCOUNT MODAL -->
+  <div class="modal-bg" id="accountModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>👤 My Account</h2>
+        <button class="close-btn" onclick="closeAccountModal()">✖</button>
+      </div>
+
+      <div id="authBox" class="form-grid">
+        <input type="tel" id="accPhone" placeholder="Mobile Number" />
+        <input type="password" id="accPass" placeholder="Password" />
+        <button class="primary-btn" onclick="loginOrSignup()">Login / Create Account</button>
+      </div>
+
+      <div id="accountDashboard" style="display:none;">
+        <p style="font-size:13px; margin-bottom:10px;">
+          Logged in: <strong id="loggedPhone"></strong>
+          <button class="danger-btn" style="float:right; padding:4px 8px;" onclick="logoutAccount()">Logout</button>
+        </p>
+        <div id="myOrdersList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LANGUAGE SELECTOR MODAL -->
+  <div class="modal-bg" id="langModal" style="z-index:300;">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>🌐 Select Your Language</h2>
+        <button class="close-btn" onclick="closeLangModal()">✖</button>
+      </div>
+      <p style="font-size:12px; color:#6b7280; margin-bottom:6px;">Choose your preferred language for Husaini Centre:</p>
+      <div class="lang-grid">
+        <button class="lang-option-btn" onclick="setLanguage('en')">English</button>
+        <button class="lang-option-btn" onclick="setLanguage('hi')">हिन्दी</button>
+        <button class="lang-option-btn" onclick="setLanguage('gu')">ગુજરાતી</button>
+        <button class="lang-option-btn" onclick="setLanguage('ar')">العربية</button>
+        <button class="lang-option-btn" onclick="setLanguage('ur')">اردو</button>
+        <button class="lang-option-btn" onclick="setLanguage('es')">Español</button>
+        <button class="lang-option-btn" onclick="setLanguage('fr')">Français</button>
+        <button class="lang-option-btn" onclick="setLanguage('de')">Deutsch</button>
+        <button class="lang-option-btn" onclick="setLanguage('ru')">Русский</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIREBASE SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    // FIREBASE CONFIGURATION
+    const firebaseConfig = {
+      apiKey: "AIzaSyCSUvAOjLYfUmmIbqRY-CzkAeb0jWZ56_w",
+      authDomain: "hussanicentre.firebaseapp.com",
+      databaseURL: "https://hussanicentre-default-rtdb.firebaseio.com",
+      projectId: "hussanicentre",
+      storageBucket: "hussanicentre.firebasestorage.app",
+      messagingSenderId: "714800855027",
+      appId: "1:714800855027:web:9461c5af56eb1969648486"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // DEFAULT SETTINGS
+    let ADMIN_PIN = "1234";
+    let WHATSAPP_NUMBER = "918108869307";
+    let UPI_ID = "farhan@upi";
+    const STORE_NAME = "Husaini Centre";
+    let TELEGRAM_BOT_TOKEN = "9131286433:AAF8xhVNmlUBrU1YmGgtIXa0oCJ7pze-KPg";
+    let TELEGRAM_BOT_LINK = "";
+    let TELEGRAM_LOGIN_PIN = "7210";
+
+    const defaultProducts = [
+      {
+        id: 1,
+        name: "Royal Ring",
+        category: "Ring",
+        price: 499,
+        imgs: [
+          "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80"
+        ]
+      },
+      {
+        id: 2,
+        name: "Oud Luxury Perfume",
+        category: "Perfume",
+        price: 899,
+        imgs: [
+          "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80"
+        ]
+      }
+    ];
+
+    let products = [];
+    let orders = [];
+    let customers = {};
+    let currentCustomer = localStorage.getItem("current_customer") || null;
+    let cart = [];
+    let currentFilterProduct = "All";
+    let adminOrderFilter = "All";
+    let isAdmin = false;
+    let tapCount = 0;
+    let tapTimer;
+    let uploadedImgs = [];
+    let editingProductId = null;
+
+    function toggleSocialFab() {
+      document.getElementById("socialFab").classList.toggle("open");
+    }
+
+    function getProductImages(p) {
+      if (Array.isArray(p.imgs) && p.imgs.length > 0) return p.imgs;
+      if (p.img) return [p.img];
+      return [`https://via.placeholder.com/300x200/064e3b/fde68a?text=${encodeURIComponent(p.name || "Product")}`];
+    }
+
+    function buildOrderStepper(status) {
+      if (status === "Cancelled") return "";
+      const steps = ["Pending", "Confirmed", "Shipped", "Delivered"];
+      const labels = ["Ordered", "Confirmed", "Shipped", "Delivered"];
+      let activeIdx = steps.indexOf(status);
+      if (activeIdx === -1) activeIdx = 0;
+      const progressPct = (activeIdx / (steps.length - 1)) * 76;
+
+      return `
+        <div class="track-stepper">
+          <div class="track-progress-bar" style="width:${progressPct}%;"></div>
+          ${steps.map((s, i) => {
+            const cls = i < activeIdx ? "done" : (i === activeIdx ? "current" : "");
+            const icon = i <= activeIdx ? "✓" : (i + 1);
+            return `
+              <div class="track-step ${cls}">
+                <div class="track-dot">${icon}</div>
+                <div class="track-label">${labels[i]}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function buildCustomerCancelSection(order) {
+      if (order.status === "Pending" || order.status === "Confirmed") {
+        return `<button class="cancel-order-cust-btn" onclick="customerCancelOrder('${order.id}')">✖ Cancel Order</button>`;
+      }
+      if (order.status === "Shipped") {
+        return `<div class="shipped-lock-note">🚚 Your order has been shipped and can no longer be cancelled.</div>`;
+      }
+      if (order.status === "Cancelled" && order.cancelReason) {
+        return `<div class="cancel-reason-box"><strong>Cancellation Reason:</strong> ${order.cancelReason}</div>`;
+      }
+      return "";
+    }
+
+    function customerCancelOrder(id) {
+      const order = orders.find(o => o.id === id);
+      if (!order) return;
+      if (order.status !== "Pending" && order.status !== "Confirmed") {
+        alert("This order has already been shipped and cannot be cancelled.");
+        return;
+      }
+      const reason = prompt("Please enter a reason for cancelling this order:", "Changed my mind");
+      if (reason === null) return;
+      order.status = "Cancelled";
+      order.cancelReason = "Customer: " + (reason.trim() || "Cancelled by customer");
+      saveOrdersToDB();
+      alert(`Order #${order.id} has been cancelled.`);
+      if (document.getElementById("trackModal").style.display === "flex") trackOrder();
+      if (document.getElementById("accountModal").style.display === "flex") renderAccountUI();
+    }
+
+    // LIVE SYNC FROM FIREBASE
+    db.ref("settings").on("value", snapshot => {
+      const s = snapshot.val();
+      if (s) {
+        if (s.adminPin) ADMIN_PIN = s.adminPin;
+        if (s.whatsapp) WHATSAPP_NUMBER = s.whatsapp;
+        if (s.upi) UPI_ID = s.upi;
+        if (s.botToken) TELEGRAM_BOT_TOKEN = s.botToken;
+        if (s.botLink !== undefined) TELEGRAM_BOT_LINK = s.botLink;
+        if (s.botPin) TELEGRAM_LOGIN_PIN = s.botPin;
+        if (isAdmin) loadStoreSettingsToForm();
+      } else {
+        saveSettingsToDB();
+      }
+    });
+
+    db.ref("products").on("value", snapshot => {
+      const data = snapshot.val();
+      if (data) {
+        products = Array.isArray(data) ? data.filter(Boolean) : Object.values(data);
+      } else {
+        products = [...defaultProducts];
+        db.ref("products").set(products);
+      }
+      renderCategoryTabs();
+      renderProducts();
+      if (isAdmin) {
+        renderAdminProducts();
+        renderAdminOrders();
+      }
+    });
+
+    db.ref("orders").on("value", snapshot => {
+      const data = snapshot.val();
+      orders = data ? (Array.isArray(data) ? data.filter(Boolean) : Object.values(data)) : [];
+      if (isAdmin) renderAdminOrders();
+      if (currentCustomer && document.getElementById("accountModal").style.display === "flex") {
+        renderAccountUI();
+      }
+      if (document.getElementById("trackModal").style.display === "flex" && document.getElementById("trackOrderId").value.trim()) {
+        trackOrder();
+      }
+    });
+
+    db.ref("customers").on("value", snapshot => {
+      customers = snapshot.val() || {};
+    });
+
+    function saveProductsToDB() {
+      db.ref("products").set(products).catch(err => alert("Firebase Error (Products): " + err.message));
+    }
+    function saveOrdersToDB() {
+      db.ref("orders").set(orders).catch(err => alert("Firebase Error (Orders): " + err.message));
+    }
+    function saveSettingsToDB() {
+      db.ref("settings").set({
+        adminPin: ADMIN_PIN,
+        whatsapp: WHATSAPP_NUMBER,
+        upi: UPI_ID,
+        botToken: TELEGRAM_BOT_TOKEN,
+        botLink: TELEGRAM_BOT_LINK,
+        botPin: TELEGRAM_LOGIN_PIN
+      }).catch(err => alert("Firebase Error (Settings): " + err.message));
+    }
+
+    function loadStoreSettingsToForm() {
+      document.getElementById("setWhatsapp").value = WHATSAPP_NUMBER;
+      document.getElementById("setUpi").value = UPI_ID;
+      document.getElementById("setBotToken").value = TELEGRAM_BOT_TOKEN;
+      document.getElementById("setBotLink").value = TELEGRAM_BOT_LINK;
+      document.getElementById("setBotPin").value = TELEGRAM_LOGIN_PIN;
+    }
+
+    function saveStoreSettings() {
+      const wa = document.getElementById("setWhatsapp").value.trim().replace(/\D/g, "");
+      const upi = document.getElementById("setUpi").value.trim();
+      const token = document.getElementById("setBotToken").value.trim();
+      const botLink = document.getElementById("setBotLink").value.trim();
+      const pin = document.getElementById("setBotPin").value.trim();
+
+      if (!wa || !upi || !token || !pin) {
+        alert("Please fill in WhatsApp Number, UPI ID, Bot Token, and Telegram PIN.");
+        return;
+      }
+
+      WHATSAPP_NUMBER = wa;
+      UPI_ID = upi;
+      TELEGRAM_BOT_TOKEN = token;
+      TELEGRAM_BOT_LINK = botLink;
+      TELEGRAM_LOGIN_PIN = pin;
+
+      saveSettingsToDB();
+      updateUPILink();
+      alert("All settings have been saved live!");
+    }
+
+    function previewMultipleImages(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          uploadedImgs.push(e.target.result);
+          renderMultiPreview();
+        };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = "";
+    }
+
+    function removeUploadedImg(index) {
+      uploadedImgs.splice(index, 1);
+      renderMultiPreview();
+    }
+
+    function renderMultiPreview() {
+      const box = document.getElementById("multiImgPreview");
+      if (uploadedImgs.length === 0) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = uploadedImgs.map((src, idx) => `
+        <div class="preview-item">
+          <img src="${src}" alt="Preview ${idx + 1}" />
+          <button type="button" class="remove-img-btn" onclick="removeUploadedImg(${idx})">✖</button>
+        </div>
+      `).join("");
+    }
+
+    // SECRET ADMIN TAP (5 taps within 2 seconds)
+    function secretAdminTap() {
+      if (isAdmin) return;
+      tapCount++;
+      clearTimeout(tapTimer);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        toggleAdminMode();
+      } else {
+        tapTimer = setTimeout(() => { tapCount = 0; }, 2000);
+      }
+    }
+
+    function toggleAdminMode() {
+      if (!isAdmin) {
+        document.getElementById("adminPinError").style.display = "none";
+        document.getElementById("adminPinInputField").value = "";
+        document.getElementById("adminPinModal").style.display = "flex";
+        setTimeout(() => document.getElementById("adminPinInputField").focus(), 100);
+      } else {
+        isAdmin = false;
+        cancelEdit();
+        document.getElementById("customerPanel").style.display = "block";
+        document.getElementById("adminPanel").style.display = "none";
+        document.getElementById("cartBtn").style.display = "inline-block";
+        document.getElementById("switchBtn").style.display = "none";
+        renderCategoryTabs();
+        renderProducts();
+      }
+    }
+
+    function closeAdminPinModal() {
+      document.getElementById("adminPinModal").style.display = "none";
+    }
+
+    function verifyAdminPin() {
+      const pin = document.getElementById("adminPinInputField").value.trim();
+      if (pin !== ADMIN_PIN) {
+        document.getElementById("adminPinError").style.display = "block";
+        return;
+      }
+      closeAdminPinModal();
+      isAdmin = true;
+      document.getElementById("customerPanel").style.display = "none";
+      document.getElementById("adminPanel").style.display = "block";
+      document.getElementById("cartBtn").style.display = "none";
+      document.getElementById("switchBtn").style.display = "inline-block";
+      loadStoreSettingsToForm();
+      renderAdminProducts();
+      renderAdminOrders();
+    }
+
+    function switchAdminTab(tab, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("adminProductsTab").style.display = tab === "products" ? "block" : "none";
+      document.getElementById("adminOrdersTab").style.display = tab === "orders" ? "block" : "none";
+      if (tab === "orders") {
+        loadStoreSettingsToForm();
+        renderAdminOrders();
+      }
+    }
+
+    function renderCategoryTabs() {
+      const tabsBox = document.getElementById("categoryTabs");
+      const names = ["All", ...new Set(products.map(p => p.name))];
+      if (!names.includes(currentFilterProduct)) currentFilterProduct = "All";
+
+      tabsBox.innerHTML = names.map(name => `
+        <button class="cat-btn ${currentFilterProduct === name ? "active" : ""}" onclick="filterProductTab('${name.replace(/'/g, "\\'")}')">
+          ${name}
+        </button>
+      `).join("");
+    }
+
+    function filterProductTab(name) {
+      currentFilterProduct = name;
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function openProductDetail(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      const imgs = getProductImages(prod);
+
+      document.getElementById("detailMainImg").src = imgs[0];
+      document.getElementById("detailTitle").innerText = prod.name;
+      document.getElementById("detailCat").innerText = prod.category || "Husaini Centre";
+      document.getElementById("detailPrice").innerText = `₹${prod.price}`;
+
+      const thumbsBox = document.getElementById("detailThumbs");
+      if (imgs.length > 1) {
+        thumbsBox.innerHTML = imgs.map((src, idx) => `
+          <img src="${src}" class="detail-thumb ${idx === 0 ? "active" : ""}" onclick="selectDetailThumb(this, '${src.replace(/'/g, "\\'")}')" />
+        `).join("");
+      } else {
+        thumbsBox.innerHTML = "";
+      }
+
+      document.getElementById("detailAddBtn").onclick = function() {
+        addToCart(prod.id);
+        closeProductDetail();
+        openCart();
+      };
+
+      document.getElementById("productDetailModal").style.display = "flex";
+    }
+
+    function selectDetailThumb(el, src) {
+      document.getElementById("detailMainImg").src = src;
+      document.querySelectorAll(".detail-thumb").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function closeProductDetail() {
+      document.getElementById("productDetailModal").style.display = "none";
+    }
+
+    function renderProducts() {
+      const list = document.getElementById("productList");
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      list.innerHTML = "";
+
+      const filtered = products.filter(p =>
+        (currentFilterProduct === "All" || p.name === currentFilterProduct) &&
+        (p.name.toLowerCase().includes(query) || (p.category || "").toLowerCase().includes(query))
+      );
+
+      if (filtered.length === 0) {
+        list.innerHTML = "<p style='color:#666;'>Loading products or no products found.</p>";
+        return;
+      }
+
+      const activeLang = localStorage.getItem("hc_lang") || "en";
+      const addText = (translations[activeLang] && translations[activeLang].add) || "+ Add to Cart";
+
+      filtered.forEach(p => {
+        const imgs = getProductImages(p);
+        list.innerHTML += `
+          <div class="card">
+            <div class="card-img-wrap" onclick="openProductDetail(${p.id})">
+              <span class="card-badge">${p.category || "Premium"}</span>
+              <img src="${imgs[0]}" alt="${p.name}" />
+              ${imgs.length > 1 ? `<span class="photo-count-badge">📷 ${imgs.length}</span>` : ""}
+            </div>
+            <div class="card-body">
+              <div class="card-title" onclick="openProductDetail(${p.id})">${p.name}</div>
+              <div class="card-cat">${p.category || "Husaini Centre"}</div>
+              <div class="card-price">₹${p.price}</div>
+              <button class="primary-btn" onclick="addToCart(${p.id})">${addText}</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function addToCart(id) {
+      const item = cart.find(i => i.id === id);
+      if (item) item.qty++;
+      else {
+        const prod = products.find(p => p.id === id);
+        if (prod) cart.push({ ...prod, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+      updateUPILink();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById("cartCount").innerText = count;
+      document.getElementById("cartTotal").innerText = total;
+
+      const box = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        box.innerHTML = "<p style='color:#666; text-align:center;'>Your cart is empty.</p>";
+        return;
+      }
+
+      box.innerHTML = cart.map(i => `
+        <div class="cart-item">
+          <div>
+            <strong>${i.name}</strong><br/>
+            <small>₹${i.price} x ${i.qty} = ₹${i.price * i.qty}</small>
+          </div>
+          <div class="qty-controls">
+            <button onclick="changeQty(${i.id}, -1)">-</button>
+            <span>${i.qty}</span>
+            <button onclick="changeQty(${i.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateUPILink() {
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById("myUpiId").innerText = UPI_ID;
+      document.getElementById("upiPayLink").href =
+        `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(STORE_NAME)}&am=${total}&cu=INR`;
+    }
+
+    function openCart() {
+      updateCartUI();
+      updateUPILink();
+      document.getElementById("cartModal").style.display = "flex";
+    }
+
+    function closeCart() {
+      document.getElementById("cartModal").style.display = "none";
+    }
+
+    function placeOrder() {
+      if (cart.length === 0) {
+        alert("Please add at least 1 product to your cart first!");
+        return;
+      }
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const utr = document.getElementById("utrNo").value.trim();
+
+      if (!name || !phone || !address) {
+        alert("Please enter your full name, mobile number, and delivery address.");
+        return;
+      }
+      if (!utr) {
+        alert("Please enter your 12-digit UTR / Ref No. after completing the UPI payment.");
+        return;
+      }
+
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const productNames = [...new Set(cart.map(i => i.name))];
+      const newOrder = {
+        id: "ORD" + Date.now().toString().slice(-5),
+        date: new Date().toLocaleString("en-IN"),
+        name, phone, address,
+        mode: "UPI",
+        utr,
+        total,
+        status: "Pending",
+        cancelReason: "",
+        productNames,
+        items: cart.map(i => `${i.name} (x${i.qty})`).join(", ")
+      };
+
+      orders.unshift(newOrder);
+      saveOrdersToDB();
+
+      let msg = `New Order #${newOrder.id}\n\nItems: ${newOrder.items}\nTotal Amount: ₹${total}\nPayment: Online UPI\nUTR No.: ${utr}\n\nCustomer Details:\nName: ${name}\nPhone: ${phone}\nAddress: ${address}`;
+
+      fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates`)
+        .then(res => res.json())
+        .then(data => {
+          if (!data.ok || !data.result) return;
+          const matchedChatIds = new Set();
+          data.result.forEach(update => {
+            const m = update.message;
+            if (m && m.text && m.text.trim() === TELEGRAM_LOGIN_PIN) {
+              matchedChatIds.add(m.chat.id);
+            }
+          });
+          if (matchedChatIds.size === 0) return;
+          matchedChatIds.forEach(chatId => {
+            fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ chat_id: chatId, text: msg })
+            }).catch(err => console.log("Send error:", err));
+          });
+        })
+        .catch(err => console.log("Telegram Error:", err));
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      cart = [];
+      updateCartUI();
+      closeCart();
+      document.getElementById("utrNo").value = "";
+      alert(`Order #${newOrder.id} has been saved! Redirecting to WhatsApp.`);
+      window.open(url, "_blank");
+    }
+
+    function changeAdminPin() {
+      const oldPin = document.getElementById("oldPinInput").value.trim();
+      const newPin = document.getElementById("newPinInput").value.trim();
+      if (oldPin !== ADMIN_PIN) {
+        alert("Current PIN is incorrect!");
+        return;
+      }
+      if (newPin.length < 4) {
+        alert("New PIN must be at least 4 digits.");
+        return;
+      }
+      ADMIN_PIN = newPin;
+      saveSettingsToDB();
+      document.getElementById("oldPinInput").value = "";
+      document.getElementById("newPinInput").value = "";
+      alert("Admin PIN updated successfully!");
+    }
+
+    function addProduct() {
+      const name = document.getElementById("newProdName").value.trim();
+      const category = document.getElementById("newProdCat").value.trim() || "General";
+      const price = parseInt(document.getElementById("newProdPrice").value);
+
+      if (!name || !price) {
+        alert("Please enter the product name and price.");
+        return;
+      }
+
+      const finalImgs = uploadedImgs.length > 0
+        ? [...uploadedImgs]
+        : [`https://via.placeholder.com/300x200/064e3b/fde68a?text=${encodeURIComponent(name)}`];
+
+      if (editingProductId !== null) {
+        const prod = products.find(p => p.id === editingProductId);
+        if (prod) {
+          prod.name = name;
+          prod.category = category;
+          prod.price = price;
+          prod.imgs = finalImgs;
+          prod.img = finalImgs[0];
+        }
+        saveProductsToDB();
+        cancelEdit();
+        alert("Product updated live!");
+      } else {
+        products.push({ id: Date.now(), name, category, price, imgs: finalImgs, img: finalImgs[0] });
+        saveProductsToDB();
+        cancelEdit();
+        alert("Product added live!");
+      }
+    }
+
+    function editProduct(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+
+      editingProductId = id;
+      document.getElementById("prodFormTitle").innerText = "✏️ Edit Product";
+      document.getElementById("newProdName").value = prod.name;
+      document.getElementById("newProdCat").value = prod.category || "";
+      document.getElementById("newProdPrice").value = prod.price;
+
+      uploadedImgs = [...getProductImages(prod)];
+      renderMultiPreview();
+
+      document.getElementById("prodSubmitBtn").innerText = "Update Product";
+      document.getElementById("prodCancelBtn").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function cancelEdit() {
+      editingProductId = null;
+      document.getElementById("prodFormTitle").innerText = "+ Add New Product";
+      document.getElementById("newProdName").value = "";
+      document.getElementById("newProdCat").value = "";
+      document.getElementById("newProdPrice").value = "";
+      document.getElementById("newProdImgFile").value = "";
+      uploadedImgs = [];
+      renderMultiPreview();
+      document.getElementById("prodSubmitBtn").innerText = "Add Product";
+      document.getElementById("prodCancelBtn").style.display = "none";
+    }
+
+    function deleteProduct(id) {
+      if (!confirm("Are you sure you want to delete this product?")) return;
+      if (editingProductId === id) cancelEdit();
+      products = products.filter(p => p.id !== id);
+      saveProductsToDB();
+    }
+
+    function renderAdminProducts() {
+      document.getElementById("adminProdCount").innerText = products.length;
+      const box = document.getElementById("adminProductList");
+      if (products.length === 0) {
+        box.innerHTML = "<p>No products available.</p>";
+        return;
+      }
+      box.innerHTML = products.map(p => {
+        const imgs = getProductImages(p);
+        return `
+        <div class="admin-list-item">
+          <div class="admin-item-left">
+            <img class="admin-thumb" src="${imgs[0]}" alt="${p.name}" />
+            <div>
+              <strong>${p.name}</strong> (${p.category || "General"})<br/>
+              <span>₹${p.price} • ${imgs.length} photo${imgs.length > 1 ? "s" : ""}</span>
+            </div>
+          </div>
+          <div class="admin-actions">
+            <button class="edit-btn" onclick="editProduct(${p.id})">Edit</button>
+            <button class="danger-btn" onclick="deleteProduct(${p.id})">Delete</button>
+          </div>
+        </div>
+      `;
+      }).join("");
+    }
+
+    function orderMatchesProduct(order, prodName) {
+      if (prodName === "All") return true;
+      if (Array.isArray(order.productNames) && order.productNames.includes(prodName)) return true;
+      return (order.items || "").toLowerCase().includes(prodName.toLowerCase());
+    }
+
+    function filterAdminOrders(prodName) {
+      adminOrderFilter = prodName;
+      renderAdminOrders();
+    }
+
+    function updateOrderStatus(id, status) {
+      const order = orders.find(o => o.id === id);
+      if (!order) return;
+      if (status === "Cancelled") {
+        const reason = prompt("Enter cancellation reason (e.g. Out of Stock):", order.cancelReason || "Out of Stock");
+        if (reason === null) {
+          renderAdminOrders();
+          return;
+        }
+        order.cancelReason = reason.trim() || "Out of Stock";
+      } else {
+        order.cancelReason = "";
+      }
+      order.status = status;
+      saveOrdersToDB();
+    }
+
+    function saveCancelReason(id) {
+      const order = orders.find(o => o.id === id);
+      const input = document.getElementById(`reason_${id}`);
+      if (order && input) {
+        order.cancelReason = input.value.trim();
+        saveOrdersToDB();
+        alert("Cancellation reason saved!");
+      }
+    }
+
+    function updateAllOrdersStatus(status) {
+      if (orders.length === 0) {
+        alert("No orders available.");
+        return;
+      }
+      if (!confirm(`Are you sure you want to mark all ${orders.length} orders as "${status}"?`)) return;
+      orders.forEach(o => {
+        o.status = status;
+        if (status !== "Cancelled") o.cancelReason = "";
+      });
+      saveOrdersToDB();
+      alert(`All orders are now marked as "${status}"!`);
+    }
+
+    function renderAdminOrders() {
+      const allProductNames = ["All", ...new Set(products.map(p => p.name))];
+      if (!allProductNames.includes(adminOrderFilter)) adminOrderFilter = "All";
+
+      const statsBox = document.getElementById("dynamicOrderStats");
+      statsBox.innerHTML = allProductNames.map(name => {
+        const count = orders.filter(o => orderMatchesProduct(o, name)).length;
+        return `
+          <button class="stat-btn ${adminOrderFilter === name ? "active" : ""}" onclick="filterAdminOrders('${name.replace(/'/g, "\\'")}')">
+            ${name}<span>${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("adminOrderCount").innerText = orders.length;
+
+      const box = document.getElementById("adminOrderList");
+      const filtered = orders.filter(o => orderMatchesProduct(o, adminOrderFilter));
+
+      if (filtered.length === 0) {
+        box.innerHTML = `<p>${adminOrderFilter === "All" ? "No orders received yet." : "No orders found for " + adminOrderFilter + "."}</p>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(o => `
+        <div class="order-card">
+          <strong>#${o.id}</strong> — <span class="status-badge status-${o.status}">${o.status}</span><br/>
+          <small>${o.date}</small><br/>
+          <strong>Items:</strong> ${o.items}<br/>
+          <strong>Total:</strong> ₹${o.total} (UPI, UTR: ${o.utr})<br/>
+          <strong>Customer:</strong> ${o.name} | ${o.phone}<br/>
+          <strong>Address:</strong> ${o.address}<br/>
+          ${o.status === "Cancelled" && o.cancelReason ? `<div class="cancel-reason-box"><strong>Cancellation Reason:</strong> ${o.cancelReason}</div>` : ""}
+          <div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
+            <select onchange="updateOrderStatus('${o.id}', this.value)" style="width:auto; padding:5px 8px; font-size:12px;">
+              <option value="Pending" ${o.status === "Pending" ? "selected" : ""}>Pending</option>
+              <option value="Confirmed" ${o.status === "Confirmed" ? "selected" : ""}>Confirmed</option>
+              <option value="Shipped" ${o.status === "Shipped" ? "selected" : ""}>Shipped</option>
+              <option value="Delivered" ${o.status === "Delivered" ? "selected" : ""}>Delivered</option>
+              <option value="Cancelled" ${o.status === "Cancelled" ? "selected" : ""}>Cancelled (Out of Stock)</option>
+            </select>
+            ${o.status === "Cancelled" ? `
+              <div style="display:flex; gap:6px;">
+                <input type="text" id="reason_${o.id}" value="${o.cancelReason || ""}" placeholder="Enter cancellation reason..." style="padding:5px 8px; font-size:12px;" />
+                <button class="danger-btn" onclick="saveCancelReason('${o.id}')">Save</button>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openTrackModal() { document.getElementById("trackModal").style.display = "flex"; }
+    function closeTrackModal() { document.getElementById("trackModal").style.display = "none"; }
+    function trackOrder() {
+      const id = document.getElementById("trackOrderId").value.trim().toUpperCase();
+      const resBox = document.getElementById("trackResult");
+      const order = orders.find(o => o.id.toUpperCase() === id);
+      if (!order) {
+        resBox.innerHTML = "<p style='color:#b91c1c; font-size:13px;'>Order ID not found.</p>";
+        return;
+      }
+      resBox.innerHTML = `
+        <div class="order-card">
+          <strong>#${order.id}</strong> — <span class="status-badge status-${order.status}">${order.status}</span><br/>
+          <small>${order.date}</small>
+          ${buildOrderStepper(order.status)}
+          <strong>Items:</strong> ${order.items}<br/>
+          <strong>Total:</strong> ₹${order.total} (UPI)<br/>
+          <strong>Name:</strong> ${order.name}
+          ${buildCustomerCancelSection(order)}
+        </div>
+      `;
+    }
+
+    function openAccountModal() { document.getElementById("accountModal").style.display = "flex"; renderAccountUI(); }
+    function closeAccountModal() { document.getElementById("accountModal").style.display = "none"; }
+    function loginOrSignup() {
+      const phone = document.getElementById("accPhone").value.trim();
+      const pass = document.getElementById("accPass").value.trim();
+      if (!phone || !pass) {
+        alert("Please enter both mobile number and password.");
+        return;
+      }
+      if (!customers[phone]) {
+        customers[phone] = pass;
+        db.ref("customers/" + phone).set(pass);
+        alert("Account created and logged in successfully!");
+      } else if (customers[phone] !== pass) {
+        alert("Incorrect password!");
+        return;
+      }
+      currentCustomer = phone;
+      localStorage.setItem("current_customer", phone);
+      document.getElementById("accPhone").value = "";
+      document.getElementById("accPass").value = "";
+      renderAccountUI();
+    }
+    function logoutAccount() {
+      currentCustomer = null;
+      localStorage.removeItem("current_customer");
+      renderAccountUI();
+    }
+    function renderAccountUI() {
+      const authBox = document.getElementById("authBox");
+      const dash = document.getElementById("accountDashboard");
+      if (!currentCustomer) {
+        authBox.style.display = "flex";
+        dash.style.display = "none";
+        return;
+      }
+      authBox.style.display = "none";
+      dash.style.display = "block";
+      document.getElementById("loggedPhone").innerText = currentCustomer;
+
+      const myOrders = orders.filter(o => o.phone === currentCustomer);
+      const list = document.getElementById("myOrdersList");
+      if (myOrders.length === 0) {
+        list.innerHTML = "<p style='font-size:13px; color:#666;'>No orders found for this mobile number.</p>";
+        return;
+      }
+      list.innerHTML = myOrders.map(o => `
+        <div class="order-card">
+          <strong>#${o.id}</strong> — <span class="status-badge status-${o.status}">${o.status}</span><br/>
+          <small>${o.date}</small>
+          ${buildOrderStepper(o.status)}
+          <strong>Items:</strong> ${o.items}<br/>
+          <strong>Total:</strong> ₹${o.total}
+          ${buildCustomerCancelSection(o)}
+        </div>
+      `).join("");
+    }
+
+    // LANGUAGE SELECTOR (9 Worldwide Languages)
+    const translations = {
+      en: { code: "EN", heroBadge: "Royal Collection", heroTitle: "Timeless Rings & Perfumes", heroDesc: "Discover luxury rings, attars & perfumes crafted for elegance and grace — delivered straight to your doorstep.", explore: "Explore Collection ↓", collection: "Our Collection", search: "Search products...", add: "+ Add to Cart", track: "🔍 Track Order", account: "👤 My Account", auth: "100% Authentic", upi: "UPI Secure Pay", tracking: "Easy Tracking" },
+      hi: { code: "HI", heroBadge: "रॉयल कलेक्शन", heroTitle: "प्रीमियम रिंग्स और परफ्यूम", heroDesc: "शानदार और लक्ज़री रिंग्स, इत्र और परफ्यूम अब सीधे आपके घर तक।", explore: "कलेक्शन देखें ↓", collection: "हमारा कलेक्शन", search: "प्रोडक्ट खोजें...", add: "+ कार्ट में जोड़ें", track: "🔍 ऑर्डर ट्रैक करें", account: "👤 मेरा अकाउंट", auth: "100% असली", upi: "सुरक्षित UPI", tracking: "आसान ट्रैकिंग" },
+      gu: { code: "GU", heroBadge: "રોયલ કલેક્શન", heroTitle: "પ્રીમિયમ રિંગ્સ અને પરફ્યુમ", heroDesc: "લક્ઝરી રિંગ્સ, અત્તર અને પરફ્યુમ સીધા તમારા ઘર સુધી.", explore: "કલેક્શન જુઓ ↓", collection: "અમારું કલેક્શન", search: "પ્રોડક્ટ શોધો...", add: "+ કાર્ટમાં ઉમેરો", track: "🔍 ઓર્ડર ટ્રેક કરો", account: "👤 મારું એકાઉન્ટ", auth: "100% અસલી", upi: "સુરક્ષિત UPI", tracking: "સરળ ટ્રેકિંગ" },
+      ar: { code: "AR", heroBadge: "المجموعة الملكية", heroTitle: "خواتم وعطور فاخرة", heroDesc: "اكتشف أرقى الخواتم والعطور المصنوعة بأناقة وفخامة.", explore: "استكشف المجموعة ↓", collection: "مجموعتنا", search: "ابحث عن المنتجات...", add: "+ أضف إلى السلة", track: "🔍 تتبع الطلب", account: "👤 حسابي", auth: "100% أصلي", upi: "دفع آمن UPI", tracking: "تتبع سهل" },
+      ur: { code: "UR", heroBadge: "رائل کلیکشن", heroTitle: "لگژری انگوٹھیاں اور پرفیوم", heroDesc: "شاندار انگوٹھیاں، عطر اور پرفیوم سیدھا آپ کے دروازے پر۔", explore: "کلیکشن دیکھیں ↓", collection: "ہمارا کلیکشن", search: "پروڈکٹ تلاش کریں...", add: "+ کارٹ میں شامل کریں", track: "🔍 آرڈر ٹریک کریں", account: "👤 میرا اکاؤنٹ", auth: "100% اصلی", upi: "محفوظ UPI", tracking: "آسان ٹریکنگ" },
+      es: { code: "ES", heroBadge: "Colección Real", heroTitle: "Anillos y Perfumes de Lujo", heroDesc: "Descubre anillos y perfumes exclusivos entregados en tu puerta.", explore: "Explorar Colección ↓", collection: "Nuestra Colección", search: "Buscar productos...", add: "+ Añadir al carrito", track: "🔍 Rastrear Pedido", account: "👤 Mi Cuenta", auth: "100% Auténtico", upi: "Pago Seguro UPI", tracking: "Rastreo Fácil" },
+      fr: { code: "FR", heroBadge: "Collection Royale", heroTitle: "Bagues et Parfums de Luxe", heroDesc: "Découvrez des bagues et parfums raffinés livrés chez vous.", explore: "Explorer la Collection ↓", collection: "Notre Collection", search: "Rechercher des produits...", add: "+ Ajouter au panier", track: "🔍 Suivre Commande", account: "👤 Mon Compte", auth: "100% Authentique", upi: "Paiement Sécurisé", tracking: "Suivi Facile" },
+      de: { code: "DE", heroBadge: "Königliche Kollektion", heroTitle: "Luxusringe & Parfums", heroDesc: "Entdecken Sie edle Ringe und Parfums für zeitlose Eleganz.", explore: "Kollektion entdecken ↓", collection: "Unsere Kollektion", search: "Produkte suchen...", add: "+ In den Warenkorb", track: "🔍 Bestellung verfolgen", account: "👤 Mein Konto", auth: "100% Authentisch", upi: "Sichere UPI-Zahlung", tracking: "Einfache Verfolgung" },
+      ru: { code: "RU", heroBadge: "Королевская коллекция", heroTitle: "Элитные кольца и парфюмерия", heroDesc: "Роскошные кольца и ароматы с доставкой до вашей двери.", explore: "Смотреть коллекцию ↓", collection: "Наша коллекция", search: "Поиск товаров...", add: "+ В корзину", track: "🔍 Отследить заказ", account: "👤 Мой аккаунт", auth: "100% Оригинал", upi: "Безопасная оплата", tracking: "Легкое отслеживание" }
+    };
+
+    function openLangModal() { document.getElementById("langModal").style.display = "flex"; }
+    function closeLangModal() { document.getElementById("langModal").style.display = "none"; }
+
+    function setLanguage(lang) {
+      const t = translations[lang] || translations.en;
+      localStorage.setItem("hc_lang", lang);
+      document.getElementById("currentLangCode").innerText = t.code;
+
+      const setText = (sel, txt) => { const el = document.querySelector(sel); if (el) el.innerText = txt; };
+      setText(".hero-badge", t.heroBadge);
+      setText(".hero h2", t.heroTitle);
+      setText(".hero p", t.heroDesc);
+      setText(".hero-btn", t.explore);
+      setText("#collectionStart", t.collection);
+      const search = document.getElementById("searchInput");
+      if (search) search.placeholder = t.search;
+
+      const quickBtns = document.querySelectorAll(".quick-footer .primary-btn");
+      if (quickBtns[0]) quickBtns[0].innerText = t.track;
+      if (quickBtns[1]) quickBtns[1].innerText = t.account;
+
+      const trust = document.querySelectorAll(".trust-item");
+      if (trust[0]) trust[0].innerHTML = `<span>✅</span>${t.auth}`;
+      if (trust[1]) trust[1].innerHTML = `<span>💳</span>${t.upi}`;
+      if (trust[2]) trust[2].innerHTML = `<span>📦</span>${t.tracking}`;
+
+      document.querySelectorAll(".products .primary-btn").forEach(btn => { btn.innerText = t.add; });
+      document.getElementById("detailAddBtn").innerText = t.add;
+
+      document.querySelectorAll(".lang-option-btn").forEach(b => b.classList.remove("active"));
+      const activeBtn = Array.from(document.querySelectorAll(".lang-option-btn")).find(b => b.getAttribute("onclick").includes(`'${lang}'`));
+      if (activeBtn) activeBtn.classList.add("active");
+
+      closeLangModal();
+    }
+
+    window.addEventListener("load", () => {
+      const savedLang = localStorage.getItem("hc_lang");
+      if (savedLang && translations[savedLang]) {
+        setLanguage(savedLang);
+      } else {
+        openLangModal();
+      }
+    });
+  </script>
+</body>
+</html>
